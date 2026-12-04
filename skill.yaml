@@ -1,0 +1,5 @@
+name: "feel_ui"
+title: "Feel UI（空间界面手感）"
+description: "Build or restyle any Muse space or HTML page with 波艾白's settled UI rules: style checklist first, clear hierarchy for Chinese reading, scale press feedback that works on iOS, sliding indicators, one-time entrance, transform-only motion, no horizontal wobble, desktop-first verification."
+category: "Work and knowledge"
+include_in_prompt: true

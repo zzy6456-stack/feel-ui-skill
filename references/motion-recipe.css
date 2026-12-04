@@ -1,0 +1,76 @@
+/* Feel UI：可复用 CSS 配方（波艾白版） */
+
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --press-in: 100ms;
+  --press-out: 180ms;
+  --view-forward: 240ms;
+  --view-back: 170ms;
+  --press-scale: 0.97;
+  --press-scale-big: 0.985;
+}
+
+/* 1. 按压反馈：配合 press.js 给元素加 .is-pressed（iOS 也生效） */
+.pressable {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  user-select: none;
+  transition: transform var(--press-out) var(--ease-out);
+}
+.pressable.is-pressed,
+.pressable:active {
+  transform: scale(var(--press-scale));
+  transition-duration: var(--press-in);
+}
+.pressable.big.is-pressed,
+.pressable.big:active {
+  transform: scale(var(--press-scale-big));
+}
+
+/* 2. 分段控件滑块：只平移 + 改宽度，JS 设置 --x 与 --w */
+.segmented { position: relative; display: inline-flex; }
+.segmented .thumb {
+  position: absolute; top: 3px; bottom: 3px; left: 0;
+  width: var(--w, 0px);
+  transform: translateX(var(--x, 0px));
+  transition: transform 220ms var(--ease-out), width 220ms var(--ease-out);
+}
+.segmented .thumb.no-anim { transition: none; }
+
+/* 3. 首次入场错落：只在应用第一次打开时给根元素加 .first-entry */
+.first-entry .stagger > * {
+  opacity: 0;
+  transform: translateY(6px);
+  animation: enter 320ms var(--ease-out) forwards;
+  animation-delay: calc(var(--i, 0) * 40ms);
+}
+@keyframes enter { to { opacity: 1; transform: none; } }
+
+/* 4. 视图切换：方向滑动，后退更快 */
+.view-forward { animation: in-right var(--view-forward) var(--ease-out); }
+.view-back    { animation: in-left  var(--view-back)    var(--ease-out); }
+@keyframes in-right { from { opacity: 0; transform: translateX(16px); } }
+@keyframes in-left  { from { opacity: 0; transform: translateX(-16px); } }
+
+/* 5. 防横向晃动：宽内容自己横滑，整页裁切 */
+html, body { overflow-x: clip; }
+.scroll-x { overflow-x: auto; max-width: 100%; overscroll-behavior-x: contain; }
+
+/* 6. hover 只给鼠标用户 */
+@media (hover: hover) and (pointer: fine) {
+  .card:hover { transform: translateY(-2px); transition: transform 180ms var(--ease-out); }
+}
+
+/* 7. 中文阅读 */
+.prose { font-size: 17px; line-height: 1.7; }
+.prose .lead { font-weight: 600; color: var(--accent); }
+.nowrap-unit { white-space: nowrap; }
+
+/* 8. 尊重减少动态效果 */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .first-entry .stagger > * { opacity: 1; transform: none; }
+}
